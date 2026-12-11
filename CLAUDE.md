@@ -18,7 +18,7 @@ Lenovo G500 を Docker ベースの自動化ハブにするプロジェクト。
 ## 稼働中のサービス（2026-12-11 時点）
 | サービス | コンテナ | ポート | 備考 |
 |---|---|---|---|
-| n8n | n8n-n8n-1 | 5678 | compose プロジェクト名 `n8n` |
+| n8n | n8n-n8n-1 | 5678 | compose プロジェクト名 `n8n`、本体 `/home/yoshio/n8n/compose.yml`（控え: `n8n/compose.yml`）、TZ=Asia/Tokyo |
 | freellmapi | (ghcr.io/tashfeenahmed/freellmapi) | 3001 | |
 
 ## 方針
@@ -32,7 +32,6 @@ Lenovo G500 を Docker ベースの自動化ハブにするプロジェクト。
 - [ ] 常時稼働時のバッテリーの扱い
 - [ ] n8n_data のバックアップ方法
 - [ ] ストレージが HDD か SSD か
-- [ ] 既存 n8n の compose 設定内容（TZ など）
 - [ ] docker グループへの追加（sudo なしで docker を使う）
 
 ## リポジトリ構成
@@ -42,3 +41,4 @@ Lenovo G500 を Docker ベースの自動化ハブにするプロジェクト。
 
 ## 決定ログ
 - 2026-12-11: Claude CLI とプロジェクトの共有用にこのリポジトリ（g500pj）を作成
+- 2026-12-11: n8n の TZ / GENERIC_TIMEZONE が Asia/Tokyo で設定済みと確認。compose に秘密情報なし → リポジトリに控えを保存
