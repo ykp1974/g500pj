@@ -14,3 +14,9 @@
 - 電源設定確認: GNOME は AC 時サスペンドなし／バッテリー時15分でサスペンド。フタ閉じは logind 既定（サスペンド）のまま
 - docker グループの反映確認は帰宅後の再起動時に実施予定
 - 通知先を LINE（Messaging API）に決定
+- LINE Messaging API: 公式アカウント作成 → Messaging API 有効化 → ユーザーID・長期トークン取得 → 友だち追加
+  - つまずき: Developers の「チャネル」は Messaging API を有効化するまで出ない／チャネルは「コンソール」→プロバイダー内にある
+- n8n で手動トリガー → HTTP Request（Header Auth: `Authorization` / `Bearer <token>`）でテスト通知成功
+  - つまずき1: 初回は DNS エラー → 再実行で解消（一時的）
+  - つまずき2: 401「Authorization header required」→ `Bearer` 後の半角スペースを手入力し直したら解消（コピペした空白が不正だった）
+

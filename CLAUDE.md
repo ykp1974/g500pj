@@ -13,6 +13,7 @@ Lenovo G500 を Docker ベースの自動化ハブにするプロジェクト。
 - Lenovo G500（2013年）、メモリ 10GB、Ubuntu
 - ホスト名: g500u、ユーザー: yoshio
 - Docker 導入済み。2026-12-11 に docker グループへ追加済み（再ログイン後に sudo 不要になる予定、未確認）
+- リモート操作は Chrome Remote Desktop（仮想ディスプレイ `:20`）。画面確認は `DISPLAY=:20 XAUTHORITY=~/.Xauthority ffmpeg -f x11grab -i :20 -frames:v 1 out.png` で撮れる
 - ストレージ: HDD（ST500LM012、500GB、回転式）※2026-12-11 確認。書き込みが遅いので重い処理は控えめに
 
 ## 稼働中のサービス（2026-12-11 時点）
@@ -23,7 +24,7 @@ Lenovo G500 を Docker ベースの自動化ハブにするプロジェクト。
 
 ## 方針
 - 目標: n8n で初心者向けの自動化を作り、便利さを実感する
-- 最初のワークフロー案: 毎朝ニュース通知（Schedule → RSS → 通知）
+- 最初のワークフロー: 毎朝 9:25 に AI ニュースを LINE 通知（Schedule → RSS（ITmedia AI+）→ 上位5件を整形 → LINE push）
 - 当面避けるもの: Google 系 OAuth 連携、外部公開（Webhook 受信・トンネル）
 - ノートPC常時稼働のため、サスペンド・フタ閉じ時は「何もしない」設定にする
 
@@ -45,3 +46,4 @@ Lenovo G500 を Docker ベースの自動化ハブにするプロジェクト。
 - 2026-12-11: n8n の TZ / GENERIC_TIMEZONE が Asia/Tokyo で設定済みと確認。compose に秘密情報なし → リポジトリに控えを保存
 - 2026-12-11: 通知先を LINE に決定。Messaging API の push（`https://api.line.me/v2/bot/message/push`）を n8n の HTTP Request から呼ぶ。チャネルアクセストークンは n8n の認証情報に保存し、リポジトリには置かない
 - 2026-12-11: ストレージは HDD と確認
+- 2026-12-11: ニュース元は ITmedia AI+（`https://rss.itmedia.co.jp/rss/2.0/aiplus.xml`）、通知は毎朝 9:25 に決定
