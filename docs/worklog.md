@@ -8,3 +8,5 @@
   - N8N_SECURE_COOKIE=false（LAN 内 http 用）、イメージはタグ指定なし（latest）
   - 秘密情報なしのため `n8n/compose.yml` に控えをコピー
 - 気づき: `docker` は `!` 実行だと sudo のパスワードが入力できない → 別ターミナルで実行が必要
+- GitHub 連携: gh で ykp1974 にログイン、`gh auth setup-git` で push 可能に。作者情報はリポジトリ限定で noreply アドレスを設定
+- yoshio を docker グループに追加（`usermod -aG docker yoshio`）。再ログインは後ほど → 反映確認が残り
