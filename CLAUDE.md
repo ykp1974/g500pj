@@ -20,6 +20,7 @@ Lenovo G500 を Docker ベースの自動化ハブにするプロジェクト。
 | サービス | コンテナ | ポート | 備考 |
 |---|---|---|---|
 | n8n | n8n-n8n-1 | 5678 | compose プロジェクト名 `n8n`、本体 `/home/yoshio/n8n/compose.yml`（控え: `n8n/compose.yml`）、TZ=Asia/Tokyo |
+| （ワークフロー）毎朝AIニュース→LINE | n8n 内 | - | 毎朝 9:25、控え: `n8n/workflows/morning-ai-news-line.json` |
 | freellmapi | (ghcr.io/tashfeenahmed/freellmapi) | 3001 | |
 
 ## 方針

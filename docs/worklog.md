@@ -19,4 +19,8 @@
 - n8n で手動トリガー → HTTP Request（Header Auth: `Authorization` / `Bearer <token>`）でテスト通知成功
   - つまずき1: 初回は DNS エラー → 再実行で解消（一時的）
   - つまずき2: 401「Authorization header required」→ `Bearer` 後の半角スペースを手入力し直したら解消（コピペした空白が不正だった）
+- ワークフロー「毎朝AIニュース→LINE」完成・Published（Schedule 9:25 → RSS Read → Limit 5 → Code で整形 → HTTP Request で LINE push）
+  - つまずき: HTTP Request が Code ではなく Limit から直接つながっていて `$json.text` が空 → JSON 不正エラー。線をつなぎ直して解消
+  - n8n の新しい版では「Active」ではなく「Publish」、「Download」ではなく「Export JSON」
+  - 控えを `n8n/workflows/morning-ai-news-line.json` に保存（LINE ユーザーID は `YOUR_LINE_USER_ID` に置換、トークンは含まれない）
 
