@@ -1,0 +1,17 @@
+# 秘密情報
+.env
+*.env
+!*.env.example
+*.key
+*.pem
+credentials*.json
+
+# n8n のデータ本体（DB・暗号化キーを含むため、バックアップは別手段で）
+n8n_data/
+.n8n/
+*.sqlite
+*.sqlite-*
+
+# その他
+*.log
+.DS_Store
