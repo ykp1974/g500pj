@@ -10,3 +10,7 @@
 - 気づき: `docker` は `!` 実行だと sudo のパスワードが入力できない → 別ターミナルで実行が必要
 - GitHub 連携: gh で ykp1974 にログイン、`gh auth setup-git` で push 可能に。作者情報はリポジトリ限定で noreply アドレスを設定
 - yoshio を docker グループに追加（`usermod -aG docker yoshio`）。再ログインは後ほど → 反映確認が残り
+- ストレージ確認: `lsblk` で ROTA=1 → HDD（ST500LM012 500GB）
+- 電源設定確認: GNOME は AC 時サスペンドなし／バッテリー時15分でサスペンド。フタ閉じは logind 既定（サスペンド）のまま
+- docker グループの反映確認は帰宅後の再起動時に実施予定
+- 通知先を LINE（Messaging API）に決定
