@@ -24,3 +24,9 @@
   - n8n の新しい版では「Active」ではなく「Publish」、「Download」ではなく「Export JSON」
   - 控えを `n8n/workflows/morning-ai-news-line.json` に保存（LINE ユーザーID は `YOUR_LINE_USER_ID` に置換、トークンは含まれない）
 
+## 2026-12-12
+- 9:25 の通知が来なかった → journalctl で調査。00:06 に手動スリープ、10:21 に復帰していたため。n8n はスリープ中に過ぎた予定を後から実行しない
+- 方針: 本格的な用途が決まるまではスリープを許容（スリープ禁止の mask は保留）
+- n8n から FreeLLMAPI を利用: OpenAI 認証情報（API Key = FreeLLMAPI のキー、Base URL = `http://192.168.11.8:3001/v1`）→ Basic LLM Chain + OpenAI Chat Model でテスト成功
+  - つまずき: 「Executions」タブでは出力が見えない → ノードをダブルクリックすると OUTPUT が見える
+
